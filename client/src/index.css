@@ -1,0 +1,160 @@
+/* ── Google Fonts ─────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* ── Tailwind Directives ──────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Layer ───────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0B1220;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #0B1220; }
+  ::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+
+  ::selection {
+    background: #3B82F640;
+    color: #e2e8f0;
+  }
+}
+
+/* ── Component Layer ──────────────────────────────────── */
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    background: rgba(26, 34, 53, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid #1e2d4a;
+    border-radius: 1rem;
+  }
+
+  /* Code editor textarea */
+  .code-textarea {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    background: #0d1117;
+    color: #e6edf3;
+    caret-color: #3B82F6;
+    resize: vertical;
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 20px;
+  }
+
+  .code-textarea::placeholder {
+    color: #4b5563;
+  }
+
+  /* Primary button glow */
+  .btn-glow {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 0 35px rgba(59, 130, 246, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-glow:active {
+    transform: translateY(0px);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 50%, #22C55E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Grid background pattern */
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Severity left border accent */
+  .vuln-critical { border-left: 3px solid #EF4444; }
+  .vuln-high     { border-left: 3px solid #F97316; }
+  .vuln-medium   { border-left: 3px solid #F59E0B; }
+  .vuln-low      { border-left: 3px solid #22C55E; }
+  .vuln-info     { border-left: 3px solid #3B82F6; }
+
+  /* Animated gradient border */
+  .gradient-border-wrap {
+    position: relative;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #3B82F6, #8B5CF6, #22C55E);
+    padding: 1px;
+  }
+
+  .gradient-border-inner {
+    background: #1a2235;
+    border-radius: calc(1rem - 1px);
+  }
+}
+
+/* ── Keyframes ────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scanLine {
+  0%   { top: 0%; }
+  100% { top: 100%; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.animate-scan-line {
+  animation: scanLine 2s linear infinite;
+}
+
+.animate-blink {
+  animation: blink 1s ease infinite;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #1a2235 25%, #1e2d4a 50%, #1a2235 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.5s infinite;
+}

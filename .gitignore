@@ -1,0 +1,32 @@
+# ── Dependencies & Build Artifacts ─────────────────────────────
+node_modules/
+.npm
+*.log
+npm-debug.log*
+
+# ── Environment files (NEVER commit these) ──────────────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ── Build outputs ───────────────────────────────────────────────
+/client/build/
+/server/dist/
+.next/
+
+# ── OS & Editor ─────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*.swo
+
+# ── Uploads & Temp ──────────────────────────────────────────────
+uploads/
+tmp/
+*.tmp
+
+# ── Coverage ────────────────────────────────────────────────────
+/coverage/
