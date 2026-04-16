@@ -1,32 +1,20 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Copy, Check, AlertTriangle, Shield, MapPin } from "lucide-react";
+import { ChevronDown, Copy, Check, AlertTriangle, MapPin } from "lucide-react";
 import { SeverityBadge, StatusBadge } from "./ui/Badge";
 import { Button } from "./ui/Button";
 import { cn } from "../lib/utils";
 
-/* ── Border color map ──────────────────────────────────── */
 const BORDER_CLASS = {
   critical: "vuln-critical",
-  high:     "vuln-high",
-  medium:   "vuln-medium",
-  low:      "vuln-low",
-  info:     "vuln-info",
+  high: "vuln-high",
+  medium: "vuln-medium",
+  low: "vuln-low",
+  info: "vuln-info",
 };
 
-const ICON_MAP = {
-  critical: "💀",
-  high:     "🔴",
-  medium:   "🟡",
-  low:      "🟢",
-  info:     "🔵",
-};
-
-/**
- * VulnCard — expandable vulnerability card with fix, attack scenario, OWASP tag
- */
 export default function VulnCard({ v, index = 0 }) {
-  const [open, setOpen]     = useState(false);
+  const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const copyFix = (e) => {
@@ -41,36 +29,31 @@ export default function VulnCard({ v, index = 0 }) {
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.05, duration: 0.3 }}
+      transition={{ delay: index * 0.05, duration: 0.25 }}
       className={cn(
         "glass-card overflow-hidden transition-all duration-200",
-        BORDER_CLASS[v.severity] || BORDER_CLASS.info,
-        open && "shadow-card"
+        BORDER_CLASS[v.severity] || BORDER_CLASS.info
       )}
     >
-      {/* ── Header (always visible) ── */}
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center gap-3 px-4 py-3.5 text-left
-          hover:bg-white/[0.02] transition-colors duration-150"
+        className="flex w-full items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-black/[0.02]"
       >
-        {/* Severity icon */}
-        <span className="text-lg flex-shrink-0">{ICON_MAP[v.severity] || "🔵"}</span>
-
-        {/* Title + meta */}
         <div className="flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 mb-0.5">
-            <span className="text-sm font-semibold text-white truncate">{v.title}</span>
+          <div className="mb-1 flex flex-wrap items-center gap-2">
+            <span className="truncate text-sm font-semibold text-neutral-900">{v.title}</span>
             <SeverityBadge severity={v.severity} />
             {v.cwe && (
-              <span className="text-[10px] font-mono text-muted">{v.cwe}</span>
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted">
+                {v.cwe}
+              </span>
             )}
           </div>
           <div className="flex items-center gap-2 text-xs text-muted">
             <span>{v.category}</span>
             {v.line && (
               <>
-                <span>·</span>
+                <span>•</span>
                 <span className="flex items-center gap-1">
                   <MapPin size={10} />
                   Line {v.line}
@@ -80,35 +63,32 @@ export default function VulnCard({ v, index = 0 }) {
           </div>
         </div>
 
-        {/* Chevron */}
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.2 }}
-          className="flex-shrink-0 text-muted"
+          className="text-muted"
         >
           <ChevronDown size={16} />
         </motion.span>
       </button>
 
-      {/* ── Expandable body ── */}
       <AnimatePresence initial={false}>
         {open && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
+            transition={{ duration: 0.22, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="border-t border-border px-4 py-4 space-y-4">
-
-              {/* Description */}
+            <div className="space-y-4 border-t border-black/10 px-4 py-4">
               <div>
-                <p className="text-[11px] font-mono text-muted tracking-widest mb-2">DESCRIPTION</p>
-                <p className="text-sm text-gray-300 leading-relaxed">{v.description}</p>
+                <p className="mb-2 text-[10px] font-mono uppercase tracking-[0.28em] text-muted">
+                  Description
+                </p>
+                <p className="text-sm leading-7 text-neutral-800">{v.description}</p>
               </div>
 
-              {/* OWASP tag */}
               {v.owasp && (
                 <div className="flex flex-wrap gap-2">
                   <StatusBadge label={v.owasp} color="purple" />
@@ -116,60 +96,38 @@ export default function VulnCard({ v, index = 0 }) {
                 </div>
               )}
 
-              {/* Attack scenario */}
               {v.exploit && (
-                <div className="rounded-xl bg-danger/5 border border-danger/20 p-3.5">
-                  <div className="flex items-center gap-2 mb-2">
+                <div className="rounded-2xl border border-danger/20 bg-red-50 p-4">
+                  <div className="mb-2 flex items-center gap-2">
                     <AlertTriangle size={13} className="text-danger" />
-                    <span className="text-[11px] font-mono text-danger tracking-widest">
-                      ATTACK SCENARIO
+                    <span className="text-[10px] font-mono uppercase tracking-[0.28em] text-danger">
+                      Attack scenario
                     </span>
                   </div>
-                  <p className="text-sm text-red-200/80 leading-relaxed">{v.exploit}</p>
+                  <p className="text-sm leading-7 text-red-900">{v.exploit}</p>
                 </div>
               )}
 
-              {/* Recommended fix */}
               {v.fix && (
-                <div className="rounded-xl bg-accent/5 border border-accent/20 p-3.5">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <Shield size={13} className="text-accent" />
-                      <span className="text-[11px] font-mono text-accent tracking-widest">
-                        RECOMMENDED FIX
-                      </span>
-                    </div>
+                <div className="rounded-2xl border border-black/10 bg-white p-4">
+                  <div className="mb-3 flex items-center justify-between">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.28em] text-muted">
+                      Recommended fix
+                    </span>
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={copyFix}
-                      className={cn(
-                        "text-xs gap-1.5 h-7",
-                        copied && "text-accent border-accent/30"
-                      )}
+                      className={cn("h-7 gap-1.5 text-xs", copied && "text-primary")}
                     >
-                      {copied
-                        ? <><Check size={11} /> Copied!</>
-                        : <><Copy size={11} /> Copy fix</>
-                      }
+                      {copied ? <><Check size={11} /> Copied</> : <><Copy size={11} /> Copy</>}
                     </Button>
                   </div>
-                  <pre className="text-xs text-green-200/90 font-mono leading-relaxed
-                    whitespace-pre-wrap break-words">
+                  <pre className="whitespace-pre-wrap break-words text-xs leading-relaxed text-neutral-800">
                     {v.fix}
                   </pre>
                 </div>
               )}
-
-              {/* Action buttons */}
-              <div className="flex gap-2 pt-1">
-                <Button variant="outline" size="sm" className="flex-1 text-xs">
-                  View Fix Details
-                </Button>
-                <Button variant="accent" size="sm" className="flex-1 text-xs">
-                  Apply Patch
-                </Button>
-              </div>
             </div>
           </motion.div>
         )}

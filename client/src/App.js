@@ -1,48 +1,41 @@
 import { useState, useRef, useCallback } from "react";
 import "./index.css";
 
-/* ── Components ── */
-import Navbar           from "./components/Navbar";
-import HeroSection      from "./components/HeroSection";
-import CodeEditor       from "./components/CodeEditor";
-import ScanProgress     from "./components/ScanProgress";
-import EmptyState       from "./components/EmptyState";
+import Navbar from "./components/Navbar";
+import HeroSection from "./components/HeroSection";
+import CodeEditor from "./components/CodeEditor";
+import ScanProgress from "./components/ScanProgress";
+import EmptyState from "./components/EmptyState";
 import ResultsDashboard from "./components/ResultsDashboard";
-import { DEMO }         from "./components/CodeEditor";
+import { DEMO } from "./components/CodeEditor";
 
-/* ── API base URL (set REACT_APP_API_URL in .env for production) ── */
 const API_BASE = process.env.REACT_APP_API_URL || "";
 
-/* ── Scan pipeline step messages ── */
 const STEPS = [
-  [20, "Parsing code structure..."],
-  [35, "Running static analysis..."],
-  [52, "Tracing data flow graphs..."],
-  [65, "Checking CVE database..."],
-  [78, "AI vulnerability reasoning..."],
-  [90, "Generating secure patches..."],
+  [20, "Preparing review..."],
+  [38, "Reading source structure..."],
+  [58, "Checking risky patterns..."],
+  [78, "Generating findings..."],
+  [90, "Formatting results..."],
 ];
 
 export default function App() {
-  /* ── State ── */
-  const [code,        setCode]        = useState(DEMO);
+  const [code, setCode] = useState(DEMO);
   const [projectName, setProjectName] = useState("demo-express-app.js");
-  const [tab,         setTab]         = useState("vulnerabilities");
-  const [analyzing,   setAnalyzing]   = useState(false);
-  const [progress,    setProgress]    = useState(0);
+  const [tab, setTab] = useState("vulnerabilities");
+  const [analyzing, setAnalyzing] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [progressMsg, setProgressMsg] = useState("");
-  const [result,      setResult]      = useState(null);
-  const [error,       setError]       = useState(null);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState(null);
 
-  const fileRef    = useRef();
-  const editorRef  = useRef();
+  const fileRef = useRef();
+  const editorRef = useRef();
 
-  /* ── Scroll to editor ── */
   const scrollToEditor = () => {
     editorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  /* ── Progress ticker ── */
   const startProgressTicker = (stepList) => {
     let si = 0;
     const iv = setInterval(() => {
@@ -55,7 +48,6 @@ export default function App() {
     return iv;
   };
 
-  /* ── Scan pasted code ── */
   const analyze = useCallback(async () => {
     if (!code.trim() || analyzing) return;
     setAnalyzing(true);
@@ -68,9 +60,9 @@ export default function App() {
 
     try {
       const res = await fetch(`${API_BASE}/api/scan/code`, {
-        method:  "POST",
+        method: "POST",
         headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify({ code, projectName }),
+        body: JSON.stringify({ code, projectName }),
       });
 
       clearInterval(iv);
@@ -79,12 +71,12 @@ export default function App() {
       if (!res.ok) throw new Error(data.error || "Scan failed. Please try again.");
 
       setProgress(100);
-      setProgressMsg("Scan complete!");
+      setProgressMsg("Scan complete");
       setTimeout(() => {
         setResult(data);
         setAnalyzing(false);
         setTab("vulnerabilities");
-      }, 500);
+      }, 400);
     } catch (err) {
       clearInterval(iv);
       setError(err.message);
@@ -92,7 +84,6 @@ export default function App() {
     }
   }, [code, projectName, analyzing]);
 
-  /* ── Scan uploaded file ── */
   const scanFile = useCallback(async (file) => {
     if (!file) return;
     setAnalyzing(true);
@@ -103,19 +94,19 @@ export default function App() {
     setProjectName(file.name);
 
     const fileSteps = [
-      [25, "Reading file contents..."],
-      [45, "Running security analysis..."],
-      [68, "AI vulnerability reasoning..."],
-      [85, "Generating report..."],
+      [25, "Reading file..."],
+      [45, "Reviewing source..."],
+      [68, "Generating findings..."],
+      [85, "Preparing report..."],
     ];
     const iv = startProgressTicker(fileSteps);
 
     try {
       const form = new FormData();
       form.append("file", file);
-      const res  = await fetch(`${API_BASE}/api/scan/file`, {
+      const res = await fetch(`${API_BASE}/api/scan/file`, {
         method: "POST",
-        body:   form,
+        body: form,
       });
 
       clearInterval(iv);
@@ -127,7 +118,7 @@ export default function App() {
         setResult(data);
         setAnalyzing(false);
         setTab("vulnerabilities");
-      }, 500);
+      }, 400);
     } catch (err) {
       clearInterval(iv);
       setError(err.message);
@@ -135,24 +126,20 @@ export default function App() {
     }
   }, []);
 
-  /* ── File input handler ── */
   const handleFileInput = (e) => {
     const file = e.target.files[0];
     if (file) scanFile(file);
   };
 
-  /* ── Upload button handler (triggered from Hero CTA) ── */
   const handleUploadClick = () => {
     fileRef.current?.click();
     scrollToEditor();
   };
 
   return (
-    <div className="min-h-screen bg-background bg-grid-pattern text-white font-sans">
-      {/* ── Navbar ── */}
+    <div className="min-h-screen bg-background text-neutral-900 font-sans">
       <Navbar />
 
-      {/* ── Hero (only before first scan) ── */}
       {!result && !analyzing && (
         <HeroSection
           onScanClick={scrollToEditor}
@@ -160,15 +147,12 @@ export default function App() {
         />
       )}
 
-      {/* ── Main 2-column layout ── */}
       <main
         ref={editorRef}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+        className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8"
       >
-        <div className="grid lg:grid-cols-2 gap-6 items-start">
-
-          {/* ─── LEFT: Code Editor Panel ─── */}
-          <div className="lg:sticky lg:top-20">
+        <div className="grid items-start gap-6 lg:grid-cols-2">
+          <div className="lg:sticky lg:top-24">
             <CodeEditor
               code={code}
               setCode={setCode}
@@ -183,12 +167,9 @@ export default function App() {
             />
           </div>
 
-          {/* ─── RIGHT: Results / Progress / Empty ─── */}
           <div>
-            {/* Empty state */}
             {!result && !analyzing && <EmptyState />}
 
-            {/* Scan in progress */}
             {analyzing && (
               <ScanProgress
                 progress={progress}
@@ -196,7 +177,6 @@ export default function App() {
               />
             )}
 
-            {/* Results dashboard */}
             {result && !analyzing && (
               <ResultsDashboard
                 result={result}
@@ -214,19 +194,15 @@ export default function App() {
         </div>
       </main>
 
-      {/* ── Footer ── */}
-      <footer className="mt-16 border-t border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6
-          flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
+      <footer className="mt-16 border-t border-black/6">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6 text-xs text-muted">
           <div className="flex items-center gap-2">
-            <span className="font-mono font-bold text-white">SecureGuard AI</span>
-            <span>·</span>
-            <span>OWASP Top 10 Scanner</span>
-            <span>·</span>
-            <span>Powered by Claude</span>
+            <span className="font-mono font-bold text-neutral-900">SecureGuard AI</span>
+            <span>•</span>
+            <span>Minimal review interface</span>
           </div>
           <div className="font-mono">
-            © {new Date().getFullYear()} · B.Tech Final Year Project
+            {new Date().getFullYear()} • B.Tech Final Year Project
           </div>
         </div>
       </footer>

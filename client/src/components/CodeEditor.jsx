@@ -1,15 +1,22 @@
-import { useRef, useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Upload, FileCode, Trash2, Play, RotateCcw, AlertTriangle, X } from "lucide-react";
+import {
+  AlertTriangle,
+  FileCode,
+  Play,
+  RotateCcw,
+  Trash2,
+  Upload,
+  X,
+} from "lucide-react";
 import { Button } from "./ui/Button";
 
-/* ── macOS window buttons ──────────────────────────────── */
 function WindowDots() {
   return (
     <div className="flex items-center gap-1.5">
-      <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-      <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
-      <div className="w-3 h-3 rounded-full bg-[#28c840]" />
+      <div className="h-2.5 w-2.5 rounded-full bg-[#e11d48]" />
+      <div className="h-2.5 w-2.5 rounded-full bg-[#f59e0b]" />
+      <div className="h-2.5 w-2.5 rounded-full bg-[#16a34a]" />
     </div>
   );
 }
@@ -50,9 +57,6 @@ app.get('/profile/:name', (req, res) => {
 
 app.listen(3000);`;
 
-/**
- * CodeEditor — left panel with dark textarea, drag-drop, file upload
- */
 export default function CodeEditor({
   code, setCode,
   projectName, setProjectName,
@@ -62,7 +66,6 @@ export default function CodeEditor({
   const [isDragging, setIsDragging] = useState(false);
   const lineCount = code.split("\n").length;
 
-  /* ── Drag-and-drop ── */
   const onDragOver = useCallback((e) => {
     e.preventDefault();
     setIsDragging(true);
@@ -83,19 +86,14 @@ export default function CodeEditor({
 
   return (
     <div className="flex flex-col gap-4">
-      {/* ── Toolbar row ── */}
       <div className="flex flex-wrap items-center gap-2">
-        {/* Project name input */}
         <input
           value={projectName}
           onChange={(e) => setProjectName(e.target.value)}
           placeholder="project-name.js"
-          className="flex-1 min-w-[140px] px-3 py-2 rounded-lg text-sm font-mono
-            bg-surface border border-border text-white placeholder-muted
-            focus:outline-none focus:border-primary/50 transition-colors"
+          className="min-w-[160px] flex-1 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-mono text-neutral-900 placeholder-subtle focus:outline-none focus:border-neutral-900/20"
         />
 
-        {/* Upload button */}
         <Button
           variant="dark"
           size="sm"
@@ -106,7 +104,6 @@ export default function CodeEditor({
           Upload
         </Button>
 
-        {/* Demo button */}
         <Button
           variant="ghost"
           size="sm"
@@ -116,12 +113,10 @@ export default function CodeEditor({
           Demo
         </Button>
 
-        {/* Clear button */}
         {code && (
           <button
             onClick={() => setCode("")}
-            className="p-2 rounded-lg text-muted hover:text-danger hover:bg-danger/10
-              transition-all duration-150"
+            className="rounded-xl p-2 text-muted transition-colors hover:bg-black/[0.04] hover:text-neutral-900"
             title="Clear code"
           >
             <Trash2 size={14} />
@@ -137,95 +132,82 @@ export default function CodeEditor({
         />
       </div>
 
-      {/* ── Editor window ── */}
       <motion.div
         animate={{
-          borderColor: isDragging ? "rgba(59,130,246,0.6)" : "rgba(30,45,74,1)",
+          borderColor: isDragging ? "rgba(190, 24, 93, 0.35)" : "rgba(57, 48, 34, 0.12)",
           boxShadow: isDragging
-            ? "0 0 30px rgba(59,130,246,0.2)"
-            : "0 4px 24px rgba(0,0,0,0.4)",
+            ? "0 20px 50px rgba(190, 24, 93, 0.10)"
+            : "0 18px 40px rgba(54, 44, 29, 0.06)",
         }}
-        className="glass-card overflow-hidden"
+        className="glass-card relative overflow-hidden"
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}
         onDrop={onDrop}
       >
-        {/* Window chrome */}
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-border bg-surface/60">
+        <div className="flex items-center gap-3 border-b border-black/10 bg-white/60 px-4 py-3">
           <WindowDots />
-          <span className="text-xs font-mono text-muted ml-2 flex-1 truncate">
+          <span className="min-w-0 flex-1 truncate text-xs font-mono uppercase tracking-[0.22em] text-muted">
             {projectName || "untitled"}
           </span>
-          <div className="flex items-center gap-3 text-[11px] font-mono text-muted">
+          <div className="flex items-center gap-3 text-[11px] font-mono text-subtle">
             <span>{lineCount} lines</span>
-            <span>{(code.length / 1024).toFixed(1)}kb</span>
-            {isDragging && (
-              <span className="text-primary animate-pulse">Drop file here</span>
-            )}
+            <span>{(code.length / 1024).toFixed(1)} kb</span>
           </div>
         </div>
 
-        {/* Drag overlay */}
         <AnimatePresence>
           {isDragging && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 z-10 flex items-center justify-center
-                bg-primary/5 border-2 border-dashed border-primary/50 rounded-xl"
+              className="absolute inset-0 z-10 flex items-center justify-center rounded-[1.25rem] border-2 border-dashed border-primary/35 bg-primary/5"
             >
               <div className="text-center">
-                <FileCode size={40} className="text-primary mx-auto mb-2" />
-                <p className="text-primary font-medium">Drop your file here</p>
+                <FileCode size={36} className="mx-auto text-primary" />
+                <p className="mt-2 text-sm font-medium text-primary">Drop file to load it</p>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Textarea */}
         <textarea
           value={code}
           onChange={(e) => setCode(e.target.value)}
           spellCheck={false}
-          placeholder="// Paste your code here, or drag & drop a file above..."
-          className="code-textarea min-h-[380px] max-h-[520px]"
+          placeholder="// Paste your code here..."
+          className="code-textarea min-h-[420px] max-h-[560px]"
         />
       </motion.div>
 
-      {/* ── Error banner ── */}
       <AnimatePresence>
         {error && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="flex items-start gap-3 px-4 py-3 rounded-xl
-              bg-danger/10 border border-danger/30"
+            className="flex items-start gap-3 rounded-2xl border border-danger/20 bg-red-50 px-4 py-3"
           >
-            <AlertTriangle size={16} className="text-danger mt-0.5 flex-shrink-0" />
-            <p className="flex-1 text-sm text-red-300">{error}</p>
-            <button onClick={onErrorDismiss} className="text-muted hover:text-white">
+            <AlertTriangle size={16} className="mt-0.5 flex-shrink-0 text-danger" />
+            <p className="flex-1 text-sm text-red-800">{error}</p>
+            <button onClick={onErrorDismiss} className="text-red-400 hover:text-red-800">
               <X size={15} />
             </button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* ── Scan button ── */}
-      <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
-        <Button
-          variant="primary"
-          size="lg"
-          onClick={onScan}
-          loading={analyzing}
-          disabled={!code.trim() || analyzing}
-          className="w-full text-base font-bold tracking-wide gap-2"
-        >
-          <Play size={18} />
-          {analyzing ? "Scanning your code..." : "Scan for Vulnerabilities"}
-        </Button>
-      </motion.div>
+      <Button
+        variant="primary"
+        size="lg"
+        onClick={onScan}
+        loading={analyzing}
+        disabled={!code.trim() || analyzing}
+        className="w-full justify-center gap-2 text-base"
+      >
+        <Play size={18} />
+        {analyzing ? "Scanning your code..." : "Scan for Vulnerabilities"}
+      </Button>
     </div>
   );
 }

@@ -9,10 +9,10 @@ export default function ScoreRing({ score = 0 }) {
 
   /* Color based on score */
   const color =
-    score < 30 ? "#EF4444" :
-    score < 50 ? "#F97316" :
-    score < 70 ? "#F59E0B" :
-    "#22C55E";
+    score < 30 ? "#b91c1c" :
+    score < 50 ? "#c2410c" :
+    score < 70 ? "#b45309" :
+    "#15803d";
 
   const label =
     score < 30 ? "Critical" :
@@ -22,16 +22,14 @@ export default function ScoreRing({ score = 0 }) {
     "Secure";
 
   return (
-    <div className="relative flex-shrink-0" style={{ width: 130, height: 130 }}>
+    <div className="relative flex-shrink-0 rounded-[28px] border border-black/10 bg-white p-3" style={{ width: 142, height: 142 }}>
       <svg width="130" height="130" style={{ transform: "rotate(-90deg)" }}>
-        {/* Background track */}
         <circle
           cx="65" cy="65" r={radius}
           fill="none"
-          stroke="#1e2d4a"
+          stroke="#e7e0d4"
           strokeWidth={strokeWidth}
         />
-        {/* Progress arc */}
         <circle
           cx="65" cy="65" r={radius}
           fill="none"
@@ -42,19 +40,8 @@ export default function ScoreRing({ score = 0 }) {
           strokeLinecap="round"
           style={{ transition: "stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1)" }}
         />
-        {/* Glow filter */}
-        <defs>
-          <filter id="glow">
-            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
-            <feMerge>
-              <feMergeNode in="coloredBlur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
       </svg>
 
-      {/* Center text */}
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span
           className="text-3xl font-bold font-mono leading-none"
@@ -62,10 +49,10 @@ export default function ScoreRing({ score = 0 }) {
         >
           {score}
         </span>
-        <span className="text-[9px] text-muted tracking-widest mt-1 font-mono">
+        <span className="mt-1 text-[9px] font-mono tracking-[0.28em] text-muted">
           SCORE
         </span>
-        <span className="text-[10px] font-medium mt-0.5" style={{ color }}>
+        <span className="mt-0.5 text-[10px] font-medium" style={{ color }}>
           {label}
         </span>
       </div>

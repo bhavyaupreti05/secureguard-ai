@@ -25,7 +25,7 @@ export function CardHeader({ title, subtitle, action, className }) {
   return (
     <div className={cn("flex items-center justify-between p-5 border-b border-border", className)}>
       <div>
-        <h3 className="text-white font-semibold text-sm">{title}</h3>
+        <h3 className="text-neutral-900 font-semibold text-sm">{title}</h3>
         {subtitle && <p className="text-muted text-xs mt-0.5">{subtitle}</p>}
       </div>
       {action && <div>{action}</div>}

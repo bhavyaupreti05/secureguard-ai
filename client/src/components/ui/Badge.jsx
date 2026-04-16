@@ -2,11 +2,11 @@ import { cn } from "../../lib/utils";
 
 /* ── Severity badge config ─────────────────────────────── */
 const SEVERITY = {
-  critical: { label: "CRITICAL", cls: "bg-red-500/10 text-red-400 border-red-500/30"    },
-  high:     { label: "HIGH",     cls: "bg-orange-500/10 text-orange-400 border-orange-500/30" },
-  medium:   { label: "MEDIUM",   cls: "bg-yellow-500/10 text-yellow-400 border-yellow-500/30" },
-  low:      { label: "LOW",      cls: "bg-green-500/10 text-green-400 border-green-500/30"   },
-  info:     { label: "INFO",     cls: "bg-blue-500/10 text-blue-400 border-blue-500/30"    },
+  critical: { label: "CRITICAL", cls: "bg-red-50 text-red-800 border-red-200" },
+  high: { label: "HIGH", cls: "bg-orange-50 text-orange-800 border-orange-200" },
+  medium: { label: "MEDIUM", cls: "bg-amber-50 text-amber-800 border-amber-200" },
+  low: { label: "LOW", cls: "bg-green-50 text-green-800 border-green-200" },
+  info: { label: "INFO", cls: "bg-stone-100 text-stone-700 border-stone-200" },
 };
 
 /**
@@ -35,7 +35,7 @@ export function LiveBadge() {
   return (
     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full
       text-xs font-mono font-semibold tracking-wide
-      bg-accent/10 text-accent border border-accent/30">
+      bg-accent/10 text-accent border border-accent/20">
       <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
       LIVE
     </span>
@@ -47,10 +47,10 @@ export function LiveBadge() {
  */
 export function StatusBadge({ label, color = "blue" }) {
   const colorMap = {
-    blue:   "bg-blue-500/10 text-blue-400 border-blue-500/30",
-    green:  "bg-green-500/10 text-green-400 border-green-500/30",
-    purple: "bg-purple-500/10 text-purple-400 border-purple-500/30",
-    red:    "bg-red-500/10 text-red-400 border-red-500/30",
+    blue: "bg-stone-100 text-stone-700 border-stone-200",
+    green: "bg-green-50 text-green-800 border-green-200",
+    purple: "bg-rose-50 text-rose-700 border-rose-200",
+    red: "bg-red-50 text-red-800 border-red-200",
   };
   return (
     <span className={cn(

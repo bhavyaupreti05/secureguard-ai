@@ -4,12 +4,10 @@
 export default function StatCard({ label, value, color, sub }) {
   return (
     <div
-      className="flex-1 min-w-[80px] px-4 py-4 rounded-xl
-        bg-surface border border-border
-        transition-all duration-200 hover:border-opacity-50"
+      className="flex-1 min-w-[90px] rounded-2xl border border-black/10 bg-white px-4 py-4"
       style={{ borderColor: `${color}30` }}
     >
-      <div className="text-[10px] font-mono tracking-widest text-muted mb-2">
+      <div className="mb-2 text-[10px] font-mono uppercase tracking-[0.24em] text-muted">
         {label}
       </div>
       <div
@@ -19,7 +17,7 @@ export default function StatCard({ label, value, color, sub }) {
         {value}
       </div>
       {sub && (
-        <div className="text-[11px] text-muted mt-1.5">{sub}</div>
+        <div className="mt-1.5 text-[11px] text-muted">{sub}</div>
       )}
     </div>
   );

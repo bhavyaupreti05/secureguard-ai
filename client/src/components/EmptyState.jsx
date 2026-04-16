@@ -1,84 +1,57 @@
 import { motion } from "framer-motion";
-import { Shield, Zap, Lock } from "lucide-react";
+import { FileCode2, ShieldCheck, Sparkles } from "lucide-react";
 
-/**
- * EmptyState — shown in the right panel before first scan
- */
+function Feature({ icon: Icon, title, desc }) {
+  return (
+    <div className="flex items-start gap-3 rounded-2xl border border-black/10 bg-white px-4 py-4 text-left">
+      <div className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+        <Icon size={16} />
+      </div>
+      <div>
+        <div className="text-sm font-semibold text-neutral-900">{title}</div>
+        <div className="mt-1 text-sm leading-6 text-muted">{desc}</div>
+      </div>
+    </div>
+  );
+}
+
 export default function EmptyState() {
-  const features = [
-    { icon: Shield,   label: "OWASP Top 10 Detection",       desc: "SQL Injection, XSS, CSRF & more" },
-    { icon: Zap,      label: "AI-Powered Patch Generation",  desc: "Ready-to-use code fixes" },
-    { icon: Lock,     label: "Security Score",               desc: "0–100 risk assessment" },
-  ];
-
   return (
     <motion.div
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="flex flex-col items-center justify-center min-h-[500px]
-        glass-card p-10 text-center"
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      className="glass-card min-h-[500px] p-8 sm:p-10"
     >
-      {/* Animated shield icon */}
-      <motion.div
-        animate={{
-          boxShadow: [
-            "0 0 20px rgba(59,130,246,0.2)",
-            "0 0 40px rgba(59,130,246,0.4)",
-            "0 0 20px rgba(59,130,246,0.2)",
-          ],
-        }}
-        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-        className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-purple-600
-          flex items-center justify-center mb-6"
-      >
-        <Shield size={36} className="text-white" />
-      </motion.div>
-
-      <h3 className="text-xl font-bold text-white mb-2">
-        Ready to Scan
-      </h3>
-      <p className="text-muted text-sm max-w-xs mb-8 leading-relaxed">
-        Paste your code or upload a file on the left. AI will analyze it
-        for security vulnerabilities and generate fixes.
-      </p>
-
-      {/* Feature list */}
-      <div className="w-full space-y-3">
-        {features.map(({ icon: Icon, label, desc }, i) => (
-          <motion.div
-            key={label}
-            initial={{ opacity: 0, x: 10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 + i * 0.1 }}
-            className="flex items-center gap-3 px-4 py-3 rounded-xl
-              bg-white/[0.03] border border-border text-left"
-          >
-            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20
-              flex items-center justify-center flex-shrink-0">
-              <Icon size={15} className="text-primary" />
-            </div>
-            <div>
-              <div className="text-xs font-semibold text-white">{label}</div>
-              <div className="text-[11px] text-muted">{desc}</div>
-            </div>
-          </motion.div>
-        ))}
+      <div className="max-w-md">
+        <div className="inline-flex rounded-full border border-black/10 bg-white px-3 py-1 text-[11px] font-mono uppercase tracking-[0.28em] text-muted">
+          Ready when you are
+        </div>
+        <h3 className="mt-5 text-3xl font-semibold tracking-tight text-neutral-900">
+          Paste code or upload a file to begin.
+        </h3>
+        <p className="mt-4 text-base leading-7 text-muted">
+          The layout is intentionally quiet so the editor and findings stay front
+          and center.
+        </p>
       </div>
 
-      {/* Supported files */}
-      <div className="mt-6 pt-5 border-t border-border w-full">
-        <p className="text-[11px] text-muted mb-2 font-mono tracking-wide">
-          SUPPORTED FILE TYPES
-        </p>
-        <div className="flex flex-wrap gap-1 justify-center">
-          {[".js",".ts",".py",".php",".go",".rb",".java",".html",".sql",".zip"].map(ext => (
-            <span key={ext} className="px-2 py-0.5 text-[10px] font-mono
-              bg-surface border border-border text-muted rounded">
-              {ext}
-            </span>
-          ))}
-        </div>
+      <div className="mt-8 space-y-3">
+        <Feature
+          icon={FileCode2}
+          title="Single-purpose workspace"
+          desc="Editor on the left, results on the right, with less visual noise."
+        />
+        <Feature
+          icon={ShieldCheck}
+          title="Readable findings"
+          desc="Severity, context, and fixes are grouped into calmer cards."
+        />
+        <Feature
+          icon={Sparkles}
+          title="Less AI theater"
+          desc="A grounded interface that feels more like a product than a demo."
+        />
       </div>
     </motion.div>
   );

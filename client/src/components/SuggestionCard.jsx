@@ -4,16 +4,13 @@ import { ChevronDown, Lightbulb, Copy, Check } from "lucide-react";
 import { Button } from "./ui/Button";
 
 const PRIORITY_COLOR = {
-  high:   "text-danger border-danger/30 bg-danger/10",
-  medium: "text-warning border-warning/30 bg-warning/10",
-  low:    "text-accent border-accent/30 bg-accent/10",
+  high: "text-red-800 border-red-200 bg-red-50",
+  medium: "text-amber-800 border-amber-200 bg-amber-50",
+  low: "text-green-800 border-green-200 bg-green-50",
 };
 
-/**
- * SuggestionCard — expandable improvement/suggestion card
- */
 export default function SuggestionCard({ s, index = 0 }) {
-  const [open, setOpen]     = useState(false);
+  const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const copyImpl = (e) => {
@@ -30,28 +27,23 @@ export default function SuggestionCard({ s, index = 0 }) {
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.05, duration: 0.3 }}
-      className="glass-card overflow-hidden border-l-[3px] border-l-primary/60
-        transition-all duration-200"
+      transition={{ delay: index * 0.05, duration: 0.25 }}
+      className="glass-card overflow-hidden border-l-[3px] border-l-primary/70"
     >
-      {/* Header */}
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center gap-3 px-4 py-3.5 text-left
-          hover:bg-white/[0.02] transition-colors"
+        className="flex w-full items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-black/[0.02]"
       >
-        <div className="w-7 h-7 rounded-lg bg-primary/10 border border-primary/20
-          flex items-center justify-center flex-shrink-0">
-          <Lightbulb size={13} className="text-primary" />
+        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <Lightbulb size={14} />
         </div>
 
-        <div className="flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 mb-0.5">
-            <span className="text-sm font-semibold text-white truncate">{s.title}</span>
+        <div className="min-w-0 flex-1">
+          <div className="mb-1 flex flex-wrap items-center gap-2">
+            <span className="truncate text-sm font-semibold text-neutral-900">{s.title}</span>
             {s.priority && (
-              <span className={`text-[10px] font-mono font-bold tracking-widest
-                px-2 py-0.5 rounded border ${priorityCls}`}>
-                {s.priority.toUpperCase()}
+              <span className={`rounded-full border px-2 py-0.5 text-[10px] font-mono uppercase tracking-[0.2em] ${priorityCls}`}>
+                {s.priority}
               </span>
             )}
           </div>
@@ -61,45 +53,35 @@ export default function SuggestionCard({ s, index = 0 }) {
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.2 }}
-          className="text-muted flex-shrink-0"
+          className="text-muted"
         >
           <ChevronDown size={16} />
         </motion.span>
       </button>
 
-      {/* Body */}
       <AnimatePresence initial={false}>
         {open && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
+            transition={{ duration: 0.22, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="border-t border-border px-4 py-4 space-y-4">
-              <p className="text-sm text-gray-300 leading-relaxed">{s.description}</p>
+            <div className="space-y-4 border-t border-black/10 px-4 py-4">
+              <p className="text-sm leading-7 text-neutral-800">{s.description}</p>
 
               {s.implementation && (
-                <div className="rounded-xl bg-primary/5 border border-primary/20 p-3.5">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-mono text-primary tracking-widest">
-                      IMPLEMENTATION
+                <div className="rounded-2xl border border-black/10 bg-white p-4">
+                  <div className="mb-3 flex items-center justify-between">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.28em] text-muted">
+                      Implementation
                     </span>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={copyImpl}
-                      className="text-xs gap-1.5 h-7"
-                    >
-                      {copied
-                        ? <><Check size={11} /> Copied!</>
-                        : <><Copy size={11} /> Copy</>
-                      }
+                    <Button variant="ghost" size="sm" onClick={copyImpl} className="h-7 gap-1.5 text-xs">
+                      {copied ? <><Check size={11} /> Copied</> : <><Copy size={11} /> Copy</>}
                     </Button>
                   </div>
-                  <pre className="text-xs text-blue-200/90 font-mono leading-relaxed
-                    whitespace-pre-wrap break-words">
+                  <pre className="whitespace-pre-wrap break-words text-xs leading-relaxed text-neutral-800">
                     {s.implementation}
                   </pre>
                 </div>
